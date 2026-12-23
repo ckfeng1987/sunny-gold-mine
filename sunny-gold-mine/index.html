@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4ecd9">
+    <title>黄金矿工 · 晴空矿场</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="engine.js"></script>
+    <script defer src="art.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-brand" viewBox="0 0 40 40">
+        <g shape-rendering="crispEdges">
+          <path fill="#172c3c" d="M0 0h40v40H0z"/>
+          <path fill="#304b5a" d="M3 3h34v2H5v30H3z"/>
+          <path fill="#a86625" d="M9 27h3v-3h3v-3h3v-3h3v-3h4v4h-3v3h-3v3h-3v3h-3v3H9z"/>
+          <path fill="#edaa43" d="M10 26h3v-3h3v-3h3v-3h3v-2h2v3h-3v3h-3v3h-3v3h-3v2h-2z"/>
+          <path fill="#d58b27" d="M10 10h5V8h8v2h5v3h3v5h-3v-3h-4v-3h-9v1h-5z"/>
+          <path fill="#ffd46a" d="M11 9h5V7h7v2h5v3h3v3h-3v-3h-5v-2h-8v1h-4z"/>
+          <path fill="#fff0a4" d="M16 8h7v2h-7z"/>
+          <path fill="#eebc53" d="M31 23h2v2h-2zM6 16h2v2H6z"/>
+        </g>
+      </symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24">
+        <path d="M3 9v6h4l5 4V5L7 9H3zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24">
+        <path d="M3 9v6h4l5 4V5L7 9H3zm13 0 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M9.5 9a2.7 2.7 0 0 1 5.3.7c0 1.9-2.8 2.2-2.8 4.2m0 3h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-coin" viewBox="0 0 24 24">
+        <g shape-rendering="crispEdges">
+          <path fill="#a96522" d="M7 2h10v2h3v3h2v10h-2v3h-3v2H7v-2H4v-3H2V7h2V4h3z"/>
+          <path fill="#ffcb45" d="M8 3h8v2h3v3h2v8h-2v3h-3v2H8v-2H5v-3H3V8h2V5h3z"/>
+          <path fill="#e59b27" d="M9 6h6v2h3v8h-3v2H9v-2H6V8h3z"/>
+          <path fill="#ffe582" d="M10 7h4v2h-2v6h2v2h-5v-2h1zM6 6h3v2H6z"/>
+        </g>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <path d="M9 2h6m-3 0v3m7 2 2-2m-9 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24">
+        <path d="M5 21V4m0 1c5-4 8 4 14 0v10c-6 4-9-4-14 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="m7 4 14 8L7 20z"/></symbol>
+      <symbol id="i-hook" viewBox="0 0 24 24"><path d="M12 2v10m-4-1 4 3 4-3m-4 3v3c0 3-5 4-7 1-1-2 0-4 2-5m5 4c0 3 5 4 7 1 1-2 0-4-2-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24">
+        <path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24">
+        <path d="M7 3h10v6a5 5 0 0 1-10 0V3zm0 2H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4m-5 2v5m-4 2h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M11 2h2v6h2v2h3v1h4v2h-4v1h-3v2h-2v6h-2v-6H9v-2H6v-1H2v-2h4v-1h3V8h2z"/></symbol>
+    </svg>
+
+    <main class="app">
+      <header class="site-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><svg><use href="#i-brand"/></svg></div>
+          <div class="brand-copy">
+            <div class="eyebrow"><span class="eyebrow-square"></span> GOLDEN MINER</div>
+            <h1>黄金矿工</h1>
+          </div>
+        </div>
+        <nav class="header-actions" aria-label="游戏设置">
+          <button class="utility-button" id="soundButton" type="button" aria-pressed="true">
+            <svg aria-hidden="true"><use id="soundIcon" href="#i-sound"/></svg><span id="soundLabel">音效开</span>
+          </button>
+          <button class="utility-button" id="helpButton" type="button">
+            <svg aria-hidden="true"><use href="#i-help"/></svg><span>玩法</span>
+          </button>
+        </nav>
+      </header>
+
+      <section class="arcade" aria-label="黄金矿工游戏">
+        <div class="hud">
+          <div class="hud-cell level-cell">
+            <span class="hud-icon"><svg aria-hidden="true"><use href="#i-flag"/></svg></span>
+            <div class="hud-copy"><span class="hud-label">当前关卡</span><span class="hud-value"><strong id="levelValue">01</strong><small> / 03</small></span></div>
+          </div>
+          <div class="hud-cell goal-cell">
+            <span class="hud-icon coin-icon"><svg aria-hidden="true"><use href="#i-coin"/></svg></span>
+            <div class="hud-copy goal-copy">
+              <span class="hud-label">本关金币</span>
+              <span class="hud-value"><strong id="scoreValue">0</strong><small> / <span id="goalValue">600</span></small></span>
+              <div class="progress" id="goalProgress" role="progressbar" aria-label="本关金币进度" aria-valuemin="0" aria-valuemax="600" aria-valuenow="0"><span id="progressFill"></span></div>
+            </div>
+          </div>
+          <div class="hud-cell time-cell" id="timeCell">
+            <span class="hud-icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <div class="hud-copy"><span class="hud-label">剩余时间</span><span class="hud-value"><strong id="timeValue">60</strong><small> 秒</small></span></div>
+          </div>
+        </div>
+
+        <div class="scene" id="scene">
+          <canvas id="gameCanvas" width="512" height="288" role="img" aria-label="像素矿场。点击画面放下抓钩，也可以按空格键。"></canvas>
+          <div class="location-tag" aria-hidden="true"><span class="location-dot"></span>晴空矿场</div>
+          <div class="scene-overlay" id="sceneOverlay" role="group" aria-labelledby="overlayTitle" hidden>
+            <div class="overlay-card">
+              <span class="overlay-kicker" id="overlayKicker">游戏暂停</span>
+              <h2 id="overlayTitle">稍作休息</h2>
+              <p id="overlayText">准备好后继续挖矿。</p>
+              <button class="primary-button overlay-button" id="overlayAction" type="button">继续挖矿</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <div class="control-status">
+            <span class="status-light" id="statusLight"></span>
+            <div><strong id="statusTitle">矿钩待命</strong><span id="statusText">观察抓钩摆动，找准时机挖宝。</span></div>
+          </div>
+          <div class="game-actions">
+            <button class="primary-button" id="actionButton" type="button"><svg aria-hidden="true"><use id="actionIcon" href="#i-play"/></svg><span id="actionLabel">开始挖矿</span><kbd id="actionKey">Space</kbd></button>
+            <button class="game-button" id="pauseButton" type="button" aria-label="暂停游戏" title="暂停游戏（P）" disabled><svg aria-hidden="true"><use id="pauseIcon" href="#i-pause"/></svg></button>
+            <button class="game-button" id="restartButton" type="button" aria-label="重新开始" title="重新开始（R）" disabled><svg aria-hidden="true"><use href="#i-restart"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <div class="key-guide" aria-label="键盘操作">
+          <span class="guide-title">快捷键</span>
+          <span><kbd>Space</kbd> 放钩</span>
+          <span><kbd>P</kbd> 暂停</span>
+          <span><kbd>R</kbd> 重开</span>
+        </div>
+        <div class="record"><svg aria-hidden="true"><use href="#i-trophy"/></svg><span>最高得分</span><strong id="bestValue">0</strong></div>
+      </footer>
+      <div class="sr-only" id="announcer" role="status" aria-live="polite"></div>
+    </main>
+
+    <dialog id="helpDialog" class="dialog-card" aria-labelledby="helpTitle">
+      <div class="dialog-heading"><div><span class="dialog-kicker">FIELD GUIDE</span><h2 id="helpTitle">矿场玩法</h2></div><button class="close-button" type="button" data-close="helpDialog" aria-label="关闭玩法">×</button></div>
+      <ol class="help-steps">
+        <li><span>01</span><div><strong>瞄准</strong><p>抓钩会自动左右摆动，观察地下的宝物。</p></div></li>
+        <li><span>02</span><div><strong>放钩</strong><p>点击矿场或按空格键放钩。抓到物品后会自动回收，越重的物品回收越慢。</p></div></li>
+        <li><span>03</span><div><strong>过关</strong><p>在时间用完前达到金币目标。共三关，通关后挑战下一片矿区。</p></div></li>
+      </ol>
+      <div class="help-note"><svg aria-hidden="true"><use href="#i-spark"/></svg><span>金块和宝石价值高，石头较重且价值低，钱袋里藏着金币。</span></div>
+      <button class="primary-button dialog-action" type="button" data-close="helpDialog">明白了</button>
+    </dialog>
+
+    <dialog id="restartDialog" class="dialog-card compact-dialog" aria-labelledby="restartTitle">
+      <div class="dialog-heading"><div><span class="dialog-kicker">NEW RUN</span><h2 id="restartTitle">重新开始？</h2></div><button class="close-button" type="button" data-close="restartDialog" aria-label="关闭重开确认">×</button></div>
+      <p>本次关卡进度和金币将重置，最高得分会保留。</p>
+      <div class="dialog-actions"><button class="utility-button" type="button" data-close="restartDialog">取消</button><button class="primary-button" id="confirmRestart" type="button">重新开始</button></div>
+    </dialog>
+  </body>
+</html>
